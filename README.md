@@ -1,2 +1,2 @@
-# exercism-bash
-Solutions to exercism - bash
+# exercism
+Solutions to exercism
