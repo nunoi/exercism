@@ -18,6 +18,7 @@ main () {
         (( n2 == 0 )) && { echo "equal"; exit; } || { echo "sublist"; exit; }
     fi
     (( n2 == 0 )) && { echo "superlist"; exit; }
+
     if (( n1 <= n2 )); then
         smaller=(${list1[@]})
         bigger=(${list2[@]})
@@ -27,43 +28,23 @@ main () {
         bigger=(${list1[@]})
         reversed=true
     fi
-    ## find first match
-    for k in ${!bigger[@]}; do
-        if (( ${smaller[0]} == bigger[k] )); then
-            firstmatch=$k
+    for (( k = 0; k <= ${#bigger[@]} - ${#smaller[@]}; k++)); do
+        match=true
+        for (( i = 0; i < ${#smaller[@]}; i++)); do
+            if (( bigger[i + k] != smaller[i] )); then
+                match=false
+                break
+            fi
+        done
+        if $match; then
             break
         fi
     done
-    for (( i = 0; i < n1; i++ )); do
-        contained=true
-        printf "small[%s]: %s ------ big[%s]: %s\n" $i ${smaller[$i]} $firstmatch ${bigger[i+firstmatch]}
-        if (( ${#smaller[@]} <= i )); then
-            break
-        fi
-        if (( ${smaller[i]} != ${bigger[i+firstmatch]} )); then
-            contained=false
-            #break
-        fi
-    done
-        ## cycle remaining items one by one
-        # for k in ${bigger[@]}; do
-        #     if (( i == k )); then
-        #         contained=true
-        #         break
-        #     fi
-        # done
-        # # echo "contained: $contained"
-        # if $contained; then
-        #     continue
-        # fi
-        # if ! $contained; then
-        #     break
-        # fi
-    if ! $contained; then
+    if ! $match; then
         echo "unequal"
         exit
     fi
-    if $contained && ! $reversed; then
+    if $match && ! $reversed; then
         if (( n1 == n2 )); then
             echo "equal"
             exit
@@ -71,7 +52,7 @@ main () {
         echo "sublist"
         exit
     fi
-    if $contained && $reversed; then
+    if $match && $reversed; then
         echo "superlist"
         exit
     fi
