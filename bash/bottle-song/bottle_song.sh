@@ -32,12 +32,12 @@ main () {
         item=${num[i]}
         set -- $item
         for (( k = 0; k <= ${#song}; k++ )); do
-            s="${song[k]}"
-            [ $i -eq 1 ] && [ $k -eq 3 ] && s=${s/bottles/bottle}
-            [ $i -eq 0 ] && [ $k -lt 2 ] && s=${s/bottles/bottle}
-            [ $k -lt 2 ] && printf "%s\n" "${s/sub1/$1}" && continue
-            [ $k -eq 3 ] && printf "%s\n" "${s/sub2/$2}" && continue
-            [ $k -eq 2 ] && printf "%s\n" "${s}"
+        s="${song[k]}"
+        [ $i -eq 1 ] && [ $k -eq 3 ] && s=${s/bottles/bottle}
+        [ $i -eq 0 ] && [ $k -lt 2 ] && s=${s/bottles/bottle}
+        [ $k -lt 2 ] && printf "%s\n" "${s/sub1/$1}" && continue
+        [ $k -eq 3 ] && printf "%s\n" "${s/sub2/$2}" && continue
+        [ $k -eq 2 ] && printf "%s\n" "${s}"
         done
         printf "\n"
     done
