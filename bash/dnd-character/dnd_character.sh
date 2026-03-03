@@ -1,24 +1,59 @@
 #!/usr/bin/env bash
 
-# The following comments should help you get started:
-# - Bash is flexible. You may use functions or write a "raw" script.
-#
-# - Complex code can be made easier to read by breaking it up
-#   into functions, however this is sometimes overkill in bash.
-#
-# - You can find links about good style and other resources
-#   for Bash in './README.md'. It came with this exercise.
-#
-#   Example:
-#   # other functions here
-#   # ...
-#   # ...
-#
-#   main () {
-#     # your main function code here
-#   }
-#
-#   # call main with all of the positional arguments
-#   main "$@"
-#
-# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***
+get_score () {
+  declare -i sc=0
+  declare -i low=6
+  for (( i = 0; i < 4; i++)); do
+    roll=$(( RANDOM % 6 + 1 ))
+    if (( roll < low )); then
+      low=$roll
+    fi
+    sc+=$roll
+  done
+  sc=$(( sc - low ))
+  echo $sc
+}
+
+get_mod () {
+    round=0
+    mod=$(( $1 - 10 ))
+    [ $mod -lt 0 ] && round=-1
+    mod=$(( (mod + round) / 2 ))
+    echo $mod
+}
+
+main () {
+  declare -A abilities=(
+    [strength]=0
+    [dexterity]=0
+    [constitution]=0
+    [intelligence]=0
+    [wisdom]=0
+    [charisma]=0
+  )
+
+
+  if [ "$1" == "modifier" ]; then
+    mod=$( get_mod $2 )
+    echo $mod
+    exit 0
+  fi
+
+  for ab in ${!abilities[@]}; do
+    abilities[$ab]=$( get_score )
+  done
+
+  modifier=$( get_mod abilities["constitution"] )
+  hitpoints=$(( 10 + modifier ))
+
+  if [ "$1" == "generate" ]; then
+    for ab in ${!abilities[@]}; do
+      printf "%s %s\n" $ab ${abilities[$ab]}
+    done
+    printf "hitpoints %s\n" $hitpoints
+  fi
+
+}
+
+main "$@"
+
