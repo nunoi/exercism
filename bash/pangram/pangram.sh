@@ -3,12 +3,6 @@
 main () {
     s=${*,,}
     len=${#s}
-    #printf "%s\n" "$s"
-    # re='([a-z])(?!.*\1)'
-    # if [[ "$s" =~ $re ]]; then
-    #     printf "%s\n" $BASH_REMATCH
-    # fi
-
     declare -A letters
     for (( i=0; i<len; i++ )); do
         c=${s:i:1}
