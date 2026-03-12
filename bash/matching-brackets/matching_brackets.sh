@@ -1,38 +1,48 @@
 #!/usr/bin/env bash
 
+val_pop=''
+stack=()
+
+push () {
+  stack+=("$@")
+}
+
+peek () {
+  printf "%s\n" "${stack[-1]}"
+}
+
+pop () {
+  # peek
+  [ ${#stack[@]} -gt 0 ] && val_pop=${stack[-1]} && unset 'stack[-1]'
+}
+
 main () {
   declare -A brackets=(
-    ['{']='}'
-    ['[']=']'
-    ['(']=')'
+    ['}']='{'
+    [']']='['
+    [')']='('
   )
 
-  # for k in ${!brackets[@]}; do
-  #   printf "k: %s v: %s\n" $k ${brackets[$k]}
-  # done
-  # exit
-  
   str=$1
-  echo $str
-  oldlen=${#str}
-  echo $oldlen
-  for (( i = 0; i < oldlen; i++ )); do
+  len=${#str}
+
+  for (( i = 0; i < len; i++ )) {
     c=${str:i:1}
     if [[ $c =~ (\{)|(\[)|(\() ]]; then
-      o=${BASH_REMATCH[0]}
-      printf "%s -> %s\n" $o ${brackets[$o]}
-      new=${str:i+1}
-      newlen=${#new}
-      newstart=$i
-      for (( k = newlen; k > i; k-- )); do
-        cc=${str:newstart+k:1}
-        echo "cc: $cc"
-        if [[ $cc =~ (\})|(\])|(\)) ]]; then
-          printf "MATCH: %s\n" $cc
-        fi
-      done
+      push $c
     fi
-  done
+    if [[ $c =~ (\})|(\])|(\)) ]]; then
+      pop
+      res=$val_pop
+      val_pop=''
+      if [ -z $res ] || [ $res != ${brackets[$c]} ]; then
+        printf "false"
+        exit
+      fi
+      unset res
+    fi
+  }
+  [ ${#stack[@]} -eq 0 ] && printf "true" || printf "false"
 }
 
 main "$@"
