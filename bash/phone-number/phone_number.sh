@@ -1,17 +1,14 @@
 #!/usr/bin/env bash
 
+fail () {
+  printf "Invalid number.  [1]NXX-NXX-XXXX N=2-9, X=0-9" && exit 1
+}
+
 main () {
-  pn=$1
-  pn=${pn//[\(\).-]/}
-  pn=${pn/#+1/}
+  pn=${1//[^0-9]/}
   pn=${pn/#1/}
-  pn=${pn// /}
-  if [[ "$pn" =~ ^([2-9]{1}[0-9]{2})([2-9]{1}[0-9]{2})([[:digit:]]{4})$ ]]; then
-    BASH_REMATCH[0]=''; IFS=''; echo "${BASH_REMATCH[*]}"
-  else
-    printf "Invalid number.  [1]NXX-NXX-XXXX N=2-9, X=0-9"
-    exit 1
-  fi
+  [ "${pn:0:1}" -lt 2 ] || [ "${pn:3:1}" -lt 2 ] || [ ${#pn} -ne 10 ] && fail
+  printf "%s\n" "$pn"
 }
 
 main "$@"
