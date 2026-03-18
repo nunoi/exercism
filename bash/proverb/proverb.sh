@@ -1,19 +1,11 @@
 #!/usr/bin/env bash
 
+# inspired (copied?) from glennj's solution
 main () {
-  proverb="For want of a IT1 the IT2 was lost."
-
-  [ $# -eq 0 ] && exit
-  args=( "$@" )
-
-  for (( i = 0; i < $# - 1; i++ )); do
-    it1="${args[$i]}"
-    it2="${args[$i+1]}"
-    s=${proverb/IT1/"$it1"}
-    s=${s/IT2/"$it2"}
-    printf "%s\n" "$s"
+  for (( i = 1, j = 2; i < $#; i++, j++ )); do
+    printf "For want of a %s the %s was lost.\n" "${!i}" "${!j}"
   done
-  printf "And all for the want of a %s.\n" "${args[0]}"
+  [[ -n $1 ]] && printf "And all for the want of a %s.\n" "$1" || :
 }
 
 main "$@"
