@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 
 main () {
-  proverb=(
-    "For want of a nail the shoe was lost."
-    "For want of a shoe the horse was lost."
-    "For want of a horse the rider was lost."
-    "For want of a rider the message was lost."
-    "For want of a message the battle was lost."
-    "For want of a battle the kingdom was lost."
-    "And all for the want of a nail."
-  )
+  proverb="For want of a IT1 the IT2 was lost."
 
-  for l in "${proverb[@]}"; do
-    printf "%s\n" "$l"
+  [ $# -eq 0 ] && exit
+  args=( "$@" )
+
+  for (( i = 0; i < $# - 1; i++ )); do
+    it1="${args[$i]}"
+    it2="${args[$i+1]}"
+    s=${proverb/IT1/"$it1"}
+    s=${s/IT2/"$it2"}
+    printf "%s\n" "$s"
   done
+  printf "And all for the want of a %s.\n" "${args[0]}"
 }
 
 main "$@"
