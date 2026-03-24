@@ -1,34 +1,39 @@
 #!/usr/bin/env bash
 
+declare -i offset=0
+
 chr () {
   printf -v val %o "$1"; printf "\\$val\n"
 }
 
 ord () {
-  printf "%d" "'$c"
+  printf "%d" "'$1"
 }
 
-cipher () {
-  res=$(( $1 + $2 ))
-  limu=90
-  liml=122
-  [ $res -gt $liml ] && res=$(( res-26 )) && echo $res && exit
-  [ $1 -lt $limu ] && [ $res -gt $limu ] && res=$(( res-26 )) && echo $res && exit
-  echo $res
+rot () {
+  declare -i umin=65
+  declare -i umax=90
+  declare -i lmin=97
+  declare -i lmax=122
+  ord=$( ord $1 )
+  neword=$(( ord + offset ))
+  [ $ord -le $umax ] && [ $neword -gt $umax ] && neword=$(( $neword - 26 ))
+  [ $ord -ge $lmin ] && [ $neword -gt $lmax ] && neword=$(( $neword - 26 ))
+  chr $neword
 }
 
 main () {
   s=$1
-  declare -i offset=$2
-  # printf "%s - %d\n" "$1" "'$1"
-  # set -x
-  for c in $s; do
-    ordc=$( ord $c )
-    neword=$( cipher $ordc $offset )
-    newchr=$( chr $neword )
-    # printf "%s %d - %s %d\n" "$c" "'$c" "$newchr" "$neword"
-    printf "%s" $newchr
+  offset=$2
+  for (( i = 0; i < ${#s}; i++ )); do
+    c=${s:i:1}
+    if [[ $c =~ [A-Za-z] ]]; then
+      printf "%s" "$( rot ${s:i:1} )"
+    else
+      printf "%s" "$c"
+    fi
   done
+  # echo
 }
 
 main "$@"
