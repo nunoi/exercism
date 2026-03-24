@@ -16,10 +16,7 @@ main () {
   (( wy > 7 || by > 7 )) && fail "column not on board"
   attack="false"
   (( wx == bx || wy == by )) && attack="true"
-  d_x=$(( wx - bx ))
-  d_y=$(( wy - by ))
-  d_x=${d_x/-/}
-  d_y=${d_y/-/}
+  d_x=$(( wx - bx )) && d_y=$(( wy - by )) && d_x=${d_x/-/} && d_y=${d_y/-/}
   (( d_x == d_y )) && attack="true"
   echo $attack
 }
