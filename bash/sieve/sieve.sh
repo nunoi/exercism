@@ -1,24 +1,29 @@
 #!/usr/bin/env bash
 
-# The following comments should help you get started:
-# - Bash is flexible. You may use functions or write a "raw" script.
-#
-# - Complex code can be made easier to read by breaking it up
-#   into functions, however this is sometimes overkill in bash.
-#
-# - You can find links about good style and other resources
-#   for Bash in './README.md'. It came with this exercise.
-#
-#   Example:
-#   # other functions here
-#   # ...
-#   # ...
-#
-#   main () {
-#     # your main function code here
-#   }
-#
-#   # call main with all of the positional arguments
-#   main "$@"
-#
-# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***
+main () {
+  pf=()
+  num=$1
+  declare -A primes
+  for (( i = 2; i <= num; i++ )); do
+    primes[$i]=0
+  done
+  for (( i = 2; i < num; i++ )); do
+    if (( primes[$i] == 0 )); then
+      for (( k = i + i; k <= num; k += i )); do
+        primes[$k]=1
+        # printf "i=%s k=%s\n" $i $k
+      done
+    fi
+  done
+  for (( i = 2; i <= num; i++ )); do
+    # echo ${primes[$i]}
+    if [ ${primes[$i]} -eq 0 ]; then
+      # echo $i
+      list+=( $i )
+    fi
+  done
+  IFS='' echo ${list[@]}
+}
+
+main "$@"
+
