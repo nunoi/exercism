@@ -3,4 +3,6 @@
 .exercism/
 .lsp/
 target/
+.calva/
 .lein-failures
+.nrepl-port
