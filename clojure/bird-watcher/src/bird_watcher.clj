@@ -6,17 +6,16 @@
   (last birds))
 
 (defn inc-bird [birds]
-  (let [b (last birds)]
-    (conj (pop birds) (+ 1 b))))
+  (update birds (- (count birds) 1) inc))
 
 (defn day-without-birds? [birds]
-  (true? (some #(= 0 %) birds)))
+  (not (every? pos? birds)))
 
 (defn n-days-count [birds n]
-  (reduce + (subvec birds 0 n)))
+  (reduce + (take n birds)))
 
 (defn busy-days [birds]
-  (count (filterv #(>= % 5) birds)))
+  (count (filter #(>= % 5) birds)))
 
 (defn odd-week? [birds]
   (= birds [1 0 1 0 1 0 1]))
