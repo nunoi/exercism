@@ -1,6 +1,5 @@
 .clj-kondo/
 .cpcache/
-.exercism/
 .lsp/
 target/
 .calva/
