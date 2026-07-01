@@ -1,44 +1,29 @@
 use std::fmt;
 
-const DAY: i32 = 24;
-const HOUR: i32 = 60;
+const DAY: i64 = 24 * 60;
 
-#[derive(Debug, PartialEq)]
+const HOUR: i64 = 60;
+
+#[derive(Debug, Eq, PartialEq)]
+
 pub struct Clock {
-    hours: i32,
-    minutes: i32,
+    minutes: i64,
 }
 
 impl Clock {
-    pub fn new(hours: i32, minutes: i32) -> Self {
-        Self::normalize(hours, minutes)
-    }
-
-    fn normalize(hours: i32, minutes: i32) -> Self {
-        let mut m = minutes % HOUR;
-        let mcarry = minutes / HOUR;
-        let mut h = hours + mcarry;
-        if m < 0 {
-            m += HOUR;
-            h -= 1;
-        }
-        h %= DAY;
-        if h < 0 {
-            h += DAY;
-        }
+    pub fn new(hours: i64, minutes: i64) -> Clock {
         Clock {
-            hours: h,
-            minutes: m,
+            minutes: (((hours * HOUR + minutes) % DAY) + DAY) % DAY,
         }
     }
 
-    pub fn add_minutes(&self, minutes: i32) -> Self {
-        Clock::new(self.hours, self.minutes + minutes)
+    pub fn add_minutes(self, minutes: i64) -> Clock {
+        Clock::new(0, self.minutes + minutes)
     }
 }
 
 impl fmt::Display for Clock {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{:02}:{:02}", self.hours, self.minutes)
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        write!(f, "{:02}:{:02}", self.minutes / HOUR, self.minutes % HOUR)
     }
 }
