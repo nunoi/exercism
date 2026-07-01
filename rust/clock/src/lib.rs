@@ -11,25 +11,21 @@ pub struct Clock {
 
 impl Clock {
     pub fn new(hours: i32, minutes: i32) -> Self {
-        // handle rollover minutes
-        let mut h = minutes / HOUR;
-        // handle negative minutes
-        let mut m = minutes % 60;
+        Self::normalize(hours, minutes)
+    }
 
+    fn normalize(hours: i32, minutes: i32) -> Self {
+        let mut m = minutes % HOUR;
+        let mcarry = minutes / HOUR;
+        let mut h = hours + mcarry;
         if m < 0 {
             m += HOUR;
             h -= 1;
         }
-
-        // handle rollover hours
-        h = (h + hours) % DAY;
-        // handle negative hours
+        h %= DAY;
         if h < 0 {
             h += DAY;
         }
-
-        // mins += (h % DAY) * HOUR;
-        // mins += m;
         Clock {
             hours: h,
             minutes: m,
@@ -37,14 +33,7 @@ impl Clock {
     }
 
     pub fn add_minutes(&self, minutes: i32) -> Self {
-        let mut mins = 0;
-        if minutes < 0 {
-            let h = minutes / HOUR;
-            mins = (minutes + HOUR);
-        } else {
-            mins += minutes;
-        }
-        Clock::new(0, self.minutes + mins)
+        Clock::new(self.hours, self.minutes + minutes)
     }
 }
 
